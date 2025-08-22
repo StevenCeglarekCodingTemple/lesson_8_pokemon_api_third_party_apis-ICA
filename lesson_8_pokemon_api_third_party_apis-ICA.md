@@ -201,6 +201,39 @@ class Player:
         """Remove a Pokemon from the collection by index"""
         # YOUR CODE HERE - Complete this method
         pass
+
+    def show_collection(self):
+        """Display all Pokemon in the collection"""
+        if not self.collection:
+            print(f"{self.name} has no pokemon")
+            return
+
+        print(f"\n{self.name}'s Pokemon Collection:")
+        for i, pokemon in enumerate(self.collection):
+            print(f"{i + 1}. {pokemon.name} (ID: {pokemon.id}) - {pokemon.type} type")
+    
+
+# Test the Player class
+def test_player_class():
+    player = Player("Ash")
+    
+    # Create some Pokemon
+    # pikachu = Pokemon("Pikachu", 25, 90, 55, "url", "electric")
+    # charizard = Pokemon("Charizard", 6, 158, 84, "url", "fire")
+    pikachu_data = get_pokemon_data('pikachu')
+    charizard_data = get_pokemon_data('charizard')
+    
+    pikachu = Pokemon(**pikachu_data)
+    charizard = Pokemon(**charizard_data)
+    
+    # Add to collection
+    player.add_pokemon(pikachu)
+    player.add_pokemon(charizard)
+    
+    # Show collection
+    player.show_collection()
+
+test_player_class()
     
 ```
 
